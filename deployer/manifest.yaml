@@ -1,0 +1,4 @@
+applications:
+  - name: ui5-gantt-mantenimiento-mejorado
+    memory: 256M
+    buildpack: https://github.com/cloudfoundry/nodejs-buildpack

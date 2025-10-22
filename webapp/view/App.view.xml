@@ -1,0 +1,9 @@
+<mvc:View
+    controllerName="ui5.gantt.mantenimiento.mejorado.controller.App"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true">
+    <Shell id="shell">
+        <App id="app" />
+    </Shell>
+</mvc:View>

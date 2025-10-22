@@ -1,0 +1,11 @@
+{
+  "name": "deployer",
+  "version": "1.0.0",
+  "description": "Deployer for HTML5 Application",
+  "scripts": {
+    "start": "node node_modules/@sap/html5-app-deployer/index.js"
+  },
+  "dependencies": {
+    "@sap/html5-app-deployer": "^7.0.0"
+  }
+}

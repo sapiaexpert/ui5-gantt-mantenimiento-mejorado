@@ -1,0 +1,223 @@
+<mvc:View
+    controllerName="ui5.gantt.mantenimiento.mejorado.controller.Main"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:gantt="sap.gantt.simple"
+    xmlns:f="sap.f"
+    xmlns:card="sap.f.cards"
+    height="100%">
+
+    <Page
+        id="page"
+        title="Gantt Mejorado - Órdenes de Mantenimiento"
+        showNavButton="false"
+        busy="{appModel>/busy}">
+        
+        <headerContent>
+            <Button
+                id="btnRefresh"
+                icon="sap-icon://refresh"
+                tooltip="Refrescar"
+                press=".onRefresh" />
+            <Button
+                id="btnExport"
+                icon="sap-icon://excel-attachment"
+                tooltip="Exportar"
+                press=".onExport" />
+        </headerContent>
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+                
+                <!-- ESTADÍSTICAS -->
+                <HBox class="sapUiTinyMarginBottom">
+                    <f:Card width="300px" class="sapUiTinyMarginEnd">
+                        <f:header>
+                            <card:Header
+                                title="Total Órdenes"
+                                subtitle="Última actualización"
+                                iconSrc="sap-icon://activity-items" />
+                        </f:header>
+                        <f:content>
+                            <VBox class="sapUiSmallMargin" alignItems="Center">
+                                <Title text="{appModel>/totalOrders}" level="H1" class="sapUiTinyMarginBottom" />
+                                <Text text="{appModel>/lastUpdate}" class="sapUiTinyText" />
+                            </VBox>
+                        </f:content>
+                    </f:Card>
+
+                    <f:Card width="300px">
+                        <f:header>
+                            <card:Header
+                                title="Información"
+                                subtitle="Estado de carga"
+                                iconSrc="sap-icon://information" />
+                        </f:header>
+                        <f:content>
+                            <VBox class="sapUiSmallMargin">
+                                <HBox>
+                                    <core:Icon src="sap-icon://circle-task-2" color="Error" class="sapUiTinyMarginEnd" />
+                                    <Text text="Prioridad 1 (Alta)" />
+                                </HBox>
+                                <HBox class="sapUiTinyMarginTop">
+                                    <core:Icon src="sap-icon://circle-task-2" color="Critical" class="sapUiTinyMarginEnd" />
+                                    <Text text="Prioridad 2 (Media)" />
+                                </HBox>
+                                <HBox class="sapUiTinyMarginTop">
+                                    <core:Icon src="sap-icon://circle-task-2" color="None" class="sapUiTinyMarginEnd" />
+                                    <Text text="Otras prioridades" />
+                                </HBox>
+                            </VBox>
+                        </f:content>
+                    </f:Card>
+                </HBox>
+
+                <!-- FILTROS -->
+                <Panel headerText="Filtros" expandable="true" expanded="true" class="sapUiTinyMarginTop">
+                    <HBox class="sapUiSmallMargin" alignItems="Center" wrap="Wrap">
+                        <Label text="Fecha Inicio:" class="sapUiTinyMarginEnd" />
+                        <DatePicker
+                            id="dateFrom"
+                            placeholder="Seleccione fecha"
+                            class="sapUiTinyMarginEnd"
+                            width="200px"
+                            displayFormat="dd/MM/yyyy" />
+                        
+                        <Label text="Fecha Fin:" class="sapUiTinyMarginEnd" />
+                        <DatePicker
+                            id="dateTo"
+                            placeholder="Seleccione fecha"
+                            class="sapUiTinyMarginEnd"
+                            width="200px"
+                            displayFormat="dd/MM/yyyy" />
+                        
+                        <Button
+                            text="Filtrar"
+                            press=".onFilterByDate"
+                            type="Emphasized"
+                            icon="sap-icon://filter"
+                            class="sapUiTinyMarginEnd" />
+                        
+                        <Button
+                            text="Limpiar"
+                            press=".onClearFilters"
+                            icon="sap-icon://clear-filter" />
+                    </HBox>
+                </Panel>
+
+                <!-- GANTT CHART -->
+                <Panel headerText="Vista Gantt - Timeline de Órdenes" class="sapUiTinyMarginTop">
+                    <gantt:GanttChartWithTable
+                        id="ganttChart"
+                        height="500px"
+                        selectionMode="MultiToggle"
+                        rows="{dataModel>/ganttData}">
+                        
+                        <gantt:columns>
+                            <gantt:Column width="150px">
+                                <Label text="Orden ID" design="Bold" />
+                                <gantt:template>
+                                    <Text text="{dataModel>orderId}" wrapping="false" />
+                                </gantt:template>
+                            </gantt:Column>
+                            
+                            <gantt:Column width="300px">
+                                <Label text="Descripción" design="Bold" />
+                                <gantt:template>
+                                    <Text text="{dataModel>description}" wrapping="true" maxLines="2" />
+                                </gantt:template>
+                            </gantt:Column>
+                            
+                            <gantt:Column width="120px">
+                                <Label text="Prioridad" design="Bold" />
+                                <gantt:template>
+                                    <ObjectStatus
+                                        text="{dataModel>priority}"
+                                        state="{dataModel>statusState}" />
+                                </gantt:template>
+                            </gantt:Column>
+
+                            <gantt:Column width="150px">
+                                <Label text="Equipo" design="Bold" />
+                                <gantt:template>
+                                    <Text text="{dataModel>equipment}" />
+                                </gantt:template>
+                            </gantt:Column>
+                        </gantt:columns>
+
+                        <gantt:shapes>
+                            <gantt:Task
+                                shapeId="{dataModel>id}"
+                                time="{dataModel>StartDate}"
+                                endTime="{dataModel>EndDate}"
+                                title="{dataModel>description}"
+                                color="{dataModel>color}"
+                                showTitle="true" />
+                        </gantt:shapes>
+                    </gantt:GanttChartWithTable>
+                </Panel>
+
+                <!-- TABLA DETALLADA -->
+                <Panel headerText="Detalle Completo de Órdenes" class="sapUiTinyMarginTop">
+                    <Table
+                        id="ordersTable"
+                        items="{dataModel>/ganttData}"
+                        growing="true"
+                        growingThreshold="50"
+                        mode="MultiSelect"
+                        sticky="ColumnHeaders,HeaderToolbar">
+                        
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title text="Lista de Órdenes ({dataModel>/statistics/totalOrders})" level="H2" />
+                                <ToolbarSpacer />
+                                <SearchField width="300px" placeholder="Buscar..." />
+                            </OverflowToolbar>
+                        </headerToolbar>
+
+                        <columns>
+                            <Column width="120px"><Text text="ID Orden" /></Column>
+                            <Column width="120px"><Text text="Tipo" /></Column>
+                            <Column width="150px"><Text text="Equipo" /></Column>
+                            <Column width="250px"><Text text="Descripción" /></Column>
+                            <Column width="100px" hAlign="Center"><Text text="Prioridad" /></Column>
+                            <Column width="120px"><Text text="Fecha Inicio" /></Column>
+                            <Column width="120px"><Text text="Fecha Fin" /></Column>
+                            <Column width="100px" hAlign="End"><Text text="Duración" /></Column>
+                            <Column width="150px"><Text text="Responsable" /></Column>
+                            <Column width="100px"><Text text="Planta" /></Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem type="Active">
+                                <cells>
+                                    <ObjectIdentifier
+                                        title="{dataModel>orderId}"
+                                        text="Ver detalles" />
+                                    <Text text="{dataModel>orderType}" />
+                                    <VBox>
+                                        <Text text="{dataModel>equipment}" />
+                                        <Text text="{dataModel>equipmentName}" class="sapUiTinyText" />
+                                    </VBox>
+                                    <Text text="{dataModel>description}" wrapping="true" maxLines="3" />
+                                    <ObjectStatus
+                                        text="{dataModel>priority}"
+                                        state="{dataModel>statusState}" />
+                                    <Text text="{path: 'dataModel>startDate', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}" />
+                                    <Text text="{path: 'dataModel>endDate', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}" />
+                                    <ObjectNumber
+                                        number="{dataModel>duration}"
+                                        unit="días" />
+                                    <Text text="{dataModel>responsible}" />
+                                    <Text text="{dataModel>plant}" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </Panel>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

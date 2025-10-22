@@ -1,0 +1,31 @@
+{
+  "name": "ui5-gantt-mantenimiento-mejorado",
+  "version": "1.0.0",
+  "description": "SAP UI5 Gantt Chart Mejorado para Órdenes de Mantenimiento",
+  "private": true,
+  "scripts": {
+    "build": "ui5 build --clean-dest",
+    "serve": "ui5 serve --port 8080",
+    "watch": "ui5 serve --port 8080 --open index.html",
+    "ts-typecheck": "tsc --noEmit",
+    "build:mta": "mbt build",
+    "lint": "eslint webapp/"
+  },
+  "dependencies": {
+    "@sap/approuter": "^16.0.0"
+  },
+  "devDependencies": {
+    "@sapui5/ts-types-esm": "1.141.1",
+    "@types/node": "^20.0.0",
+    "@ui5/cli": "^3.9.0",
+    "typescript": "^5.3.0",
+    "ui5-middleware-livereload": "^3.0.0",
+    "ui5-task-transpile": "^3.0.0"
+  },
+  "ui5": {
+    "dependencies": [
+      "ui5-middleware-livereload",
+      "ui5-task-transpile"
+    ]
+  }
+}

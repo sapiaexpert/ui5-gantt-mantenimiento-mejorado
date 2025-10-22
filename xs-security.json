@@ -1,0 +1,25 @@
+{
+  "xsappname": "ui5-gantt-mantenimiento-mejorado",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Display",
+      "description": "Display maintenance orders"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Viewer",
+      "description": "View Gantt Chart",
+      "scope-references": ["$XSAPPNAME.Display"]
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "GanttViewerMejorado",
+      "description": "Gantt Chart Viewer Mejorado",
+      "role-template-references": ["$XSAPPNAME.Viewer"]
+    }
+  ]
+}
